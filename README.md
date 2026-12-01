@@ -41,13 +41,11 @@ La propagation peut prendre de quelques minutes à quelques heures.
 
 ## HTTPS
 
-Certbot ne peut réussir qu’une fois les A (et plus aucun AAAA chez OVH) en place. Ensuite, sur le VPS :
+HTTPS est en place (Let’s Encrypt, renouvellement par `certbot.timer`). Le fichier `deploy/nginx-autotracker.fr.conf` reprend le vhost avec les lignes gérées par Certbot : un `git pull` puis `./scripts/deploy.sh` ne doit pas les retirer. Si le certificat doit être recréé :
 
 ```bash
-certbot --nginx -d autotracker.fr -d www.autotracker.fr
+certbot --nginx -d autotracker.fr -d www.autotracker.fr --non-interactive --agree-tos --no-eff-email --redirect
 ```
-
-Le renouvellement est déjà géré par `certbot.timer` sur le serveur.
 
 ## Vérification (avant le DNS)
 
