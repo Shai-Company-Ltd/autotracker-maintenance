@@ -115,7 +115,13 @@ header > section {
   header > section { padding: 26rem 12rem 42rem; }
 }
 @media screen and (min-width: 900px) {
-  header > section { padding: 28rem 14rem 42rem; }
+  /* Text left/center so the car, on the right of the photo, stays visible. */
+  header > section {
+    padding: 28rem 14rem 42rem;
+    margin-left: max(10rem, 6vw);
+    margin-right: auto;
+    max-width: 760px;
+  }
 }
 @media screen and (min-width: 1024px) {
   header > section { padding: 30rem 16rem 42rem; }
@@ -157,11 +163,13 @@ header a:focus-visible {
   margin-bottom: 4rem;
   margin-top: 8rem;
   position: relative;
+  text-shadow: 0 2px 18px rgba(11, 27, 58, 0.45);
 }
 .header-text {
   font-size: 5rem;
   line-height: 6rem;
   position: relative;
+  text-shadow: 0 1px 12px rgba(11, 27, 58, 0.40);
 }
 .header-footnote {
   font-size: 4rem;
@@ -186,20 +194,35 @@ header a:focus-visible {
   width: 100vw;
   height: 100vh;
   object-fit: cover;
-  object-position: center;
+  object-position: 70% center;
   z-index: 0;
 }
 .header-hero-img {
   opacity: 1;
 }
-/* Dark overlay so the title stays readable over the photo, stronger on mobile. */
+@media screen and (min-width: 900px) {
+  .header-hero-img,
+  .header-hero-color {
+    object-position: center right;
+  }
+}
+/* Soft dark overlay: stronger on the left/center for the text, lighter on the
+   right so the car stays visible. A bit stronger on mobile. */
 .header-hero-color {
-  background: linear-gradient(
-    180deg,
-    rgba(11, 27, 58, 0.82) 0%,
-    rgba(11, 27, 58, 0.70) 42%,
-    rgba(11, 27, 58, 0.90) 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 27, 58, 0.78) 0%,
+      rgba(11, 27, 58, 0.62) 42%,
+      rgba(11, 27, 58, 0.32) 70%,
+      rgba(11, 27, 58, 0.16) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 27, 58, 0.28) 0%,
+      rgba(11, 27, 58, 0.08) 40%,
+      rgba(11, 27, 58, 0.35) 100%
+    );
   opacity: 1;
   mix-blend-mode: normal;
   pointer-events: none;
@@ -207,12 +230,20 @@ header a:focus-visible {
 }
 @media screen and (min-width: 900px) {
   .header-hero-color {
-    background: linear-gradient(
-      180deg,
-      rgba(11, 27, 58, 0.70) 0%,
-      rgba(11, 27, 58, 0.55) 45%,
-      rgba(11, 27, 58, 0.84) 100%
-    );
+    background:
+      linear-gradient(
+        90deg,
+        rgba(11, 27, 58, 0.72) 0%,
+        rgba(11, 27, 58, 0.52) 40%,
+        rgba(11, 27, 58, 0.22) 68%,
+        rgba(11, 27, 58, 0.08) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(11, 27, 58, 0.20) 0%,
+        rgba(11, 27, 58, 0.04) 45%,
+        rgba(11, 27, 58, 0.28) 100%
+      );
   }
 }
 
