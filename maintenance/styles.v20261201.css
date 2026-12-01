@@ -1,0 +1,531 @@
+/* Adaptation of the Stadtpuls maintenance-page layout
+   (Technologiestiftung Berlin, MIT License, 2022).
+   See NOTICE. Layout and typography kept from the Shai Company
+   maintenance page; colors and branding are AutoTracker's
+   (Tracker family green #12B76A, Auto blue #2563EB). */
+
+@font-face {
+  font-family: 'Sora';
+  src: url('fonts/Sora-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('fonts/Sora-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SpaceGrotesk';
+  src: url('fonts/SpaceGrotesk-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SpaceGrotesk';
+  src: url('fonts/SpaceGrotesk-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #f9fcfd;
+  --black: #0b1b3a;
+  --blue: #2563eb;
+  --green: #12b76a;
+  --purple: #1d4ed8;
+  --gray-50: #f2f3f8;
+  --gray-100: #e7eaf2;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --content-max-width: 900px;
+  --hero-bg-color: var(--blue);
+  --font-body: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-headline: 'SpaceGrotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  font-size: 4px;
+  background-color: var(--black);
+  background-image: linear-gradient(to bottom, var(--black) 50%, #ffffff 50%);
+  font-family: var(--font-body);
+}
+body {
+  font-size: 4rem;
+  background-color: transparent;
+  font-family: var(--font-body);
+}
+
+main {
+  max-width: 100vw;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+}
+
+a {
+  color: var(--blue);
+  transition: color 200ms ease-out, opacity 200ms ease-out,
+    text-decoration-color 200ms ease-out;
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+}
+a:hover { color: var(--purple); }
+a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--green);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+}
+
+.white-dot-pattern {
+  background-color: var(--white);
+  background-image: url('images/patterns/white.svg');
+}
+.black-dot-pattern {
+  background-color: var(--black);
+  background-image: url('images/patterns/black.svg');
+}
+
+header {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+}
+
+header > section {
+  padding: 24rem 6rem 12rem;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  color: var(--white);
+  width: 100%;
+  position: relative;
+}
+
+@media screen and (min-width: 640px) {
+  header > section { padding: 26rem 12rem 42rem; }
+}
+@media screen and (min-width: 900px) {
+  header > section { padding: 28rem 14rem 42rem; }
+}
+@media screen and (min-width: 1024px) {
+  header > section { padding: 30rem 16rem 42rem; }
+}
+
+header a { color: var(--white); }
+header a:hover { color: var(--green); text-decoration-color: var(--purple); }
+header a:focus-visible {
+  box-shadow: 0 0 0 3px var(--black), 0 0 0 6px var(--green);
+}
+
+.header-logo {
+  display: inline-flex;
+  transition: opacity 200ms ease-out;
+  position: relative;
+  gap: 4rem;
+  font-size: 5rem;
+  text-decoration: none;
+  align-items: center;
+  line-height: 100%;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  color: var(--white);
+}
+.header-logo img {
+  height: 14rem;
+  width: auto;
+  max-width: 28rem;
+  max-height: 14rem;
+  object-fit: contain;
+  display: block;
+}
+.header-logo:hover { color: var(--white); opacity: 0.75; }
+
+.header-title {
+  font-size: 8rem;
+  line-height: 9rem;
+  font-weight: 700;
+  margin-bottom: 4rem;
+  margin-top: 8rem;
+  position: relative;
+}
+.header-text {
+  font-size: 5rem;
+  line-height: 6rem;
+  position: relative;
+}
+.header-footnote {
+  font-size: 4rem;
+  line-height: 6rem;
+  position: relative;
+  margin-top: 3rem;
+  opacity: 0.8;
+}
+.header-text a { color: var(--white); text-decoration-color: var(--green); }
+.header-text a:hover { color: var(--green); }
+
+@media screen and (min-width: 1024px) {
+  .header-title { font-size: 12rem; line-height: 14rem; }
+  .header-text { font-size: 6rem; line-height: 8rem; }
+}
+
+.header-hero-img,
+.header-hero-color {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+.header-hero-img {
+  opacity: 1;
+}
+/* Dark overlay so the title stays readable over the photo, stronger on mobile. */
+.header-hero-color {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 27, 58, 0.82) 0%,
+    rgba(11, 27, 58, 0.70) 42%,
+    rgba(11, 27, 58, 0.90) 100%
+  );
+  opacity: 1;
+  mix-blend-mode: normal;
+  pointer-events: none;
+  z-index: 0;
+}
+@media screen and (min-width: 900px) {
+  .header-hero-color {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 27, 58, 0.70) 0%,
+      rgba(11, 27, 58, 0.55) 45%,
+      rgba(11, 27, 58, 0.84) 100%
+    );
+  }
+}
+
+.content-container { position: relative; }
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10rem;
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 10;
+}
+@media screen and (min-width: 640px) {
+  .container { padding: 10rem 12rem; }
+}
+@media screen and (min-width: 900px) {
+  .container { padding: 12rem 14rem; }
+}
+@media screen and (min-width: 1024px) {
+  .container { padding: 14rem 16rem; }
+}
+
+footer {
+  position: relative;
+  font-size: 3.5rem;
+  line-height: 4rem;
+}
+
+.finance {
+  background: var(--white);
+  position: relative;
+  z-index: 1;
+}
+/* Footer mosaic + finance + credits
+   Layout copied from Stadtpuls (centered .container, white band, credits bar).
+   Mosaic technique: SVG square grid (58px units, palette #2563EB / #1D4ED8 / #12B76A /
+   #E7EAF2 / navy dots), as on https://stadtpuls.com/ — no third-party photos. */
+.footer-mosaic {
+  position: relative;
+  z-index: 2;
+  line-height: 0;
+  pointer-events: none;
+  margin-top: -20rem;
+  margin-bottom: -1px;
+}
+.footer-mosaic-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1740 / 348;
+}
+
+.finance {
+  background: var(--white);
+  position: relative;
+  z-index: 1;
+}
+footer .finance > ul.container,
+ul.container.finance-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10rem 14rem;
+  list-style: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 10rem 10rem 12rem;
+}
+@media screen and (min-width: 640px) {
+  footer .finance > ul.container,
+  ul.container.finance-row { padding: 10rem 12rem 12rem; }
+}
+@media screen and (min-width: 900px) {
+  footer .finance > ul.container,
+  ul.container.finance-row { padding: 12rem 14rem 14rem; }
+}
+@media screen and (min-width: 1024px) {
+  footer .finance > ul.container,
+  ul.container.finance-row { padding: 14rem 16rem 16rem; }
+}
+.finance > ul > li,
+.finance-row > li {
+  display: flex;
+  flex-direction: column;
+  font-size: 3.5rem;
+  color: var(--gray-700);
+  gap: 4rem;
+}
+.finance img,
+.finance .brand-logo {
+  height: 14rem;
+  width: auto;
+  max-width: 36rem;
+  max-height: 14rem;
+  object-fit: contain;
+  display: block;
+}
+.finance a { color: var(--blue); }
+.finance a:hover { color: var(--purple); }
+
+.credits { background: var(--gray-50); }
+footer .credits > .container,
+.credits-row {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 6rem 10rem;
+  color: var(--gray-500);
+  font-size: 3.5rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4rem;
+}
+@media screen and (min-width: 640px) {
+  footer .credits > .container,
+  .credits-row { padding-left: 12rem; padding-right: 12rem; }
+}
+@media screen and (min-width: 900px) {
+  footer .credits > .container,
+  .credits-row { padding-left: 14rem; padding-right: 14rem; }
+}
+@media screen and (min-width: 1024px) {
+  footer .credits > .container,
+  .credits-row { padding-left: 16rem; padding-right: 16rem; }
+}
+@media screen and (max-width: 639px) {
+  footer .credits > .container,
+  .credits-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.credits .links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.credits .links li { display: inline; }
+.credits a { color: var(--gray-500); }
+.credits a:hover { color: var(--blue); }
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  background: var(--white);
+  color: var(--black);
+  padding: 8px 12px;
+  z-index: 20;
+  font-size: 4rem;
+}
+.skip:focus { top: 16px; }
+
+/* LEGAL PAGES */
+/* ------------------------------------------------------- */
+header.legal-header {
+  min-height: 0;
+}
+header.legal-header > section {
+  padding: 18rem 6rem 10rem;
+}
+@media screen and (min-width: 640px) {
+  header.legal-header > section {
+    padding: 20rem 12rem 12rem;
+  }
+}
+@media screen and (min-width: 1024px) {
+  header.legal-header > section {
+    padding: 22rem 16rem 14rem;
+  }
+}
+header.legal-header .header-title {
+  font-size: 7rem;
+  line-height: 8rem;
+  margin-top: 6rem;
+  margin-bottom: 2rem;
+}
+@media screen and (min-width: 1024px) {
+  header.legal-header .header-title {
+    font-size: 9rem;
+    line-height: 10rem;
+  }
+}
+header.legal-header .header-kicker {
+  font-size: 4rem;
+  line-height: 5rem;
+  opacity: 0.85;
+  margin: 0;
+  position: relative;
+}
+
+.legal-doc {
+  background: var(--white);
+  color: var(--black);
+  position: relative;
+  z-index: 1;
+}
+.legal-doc .container {
+  padding-top: 12rem;
+  padding-bottom: 16rem;
+  color: var(--black);
+  font-size: 4.25rem;
+  line-height: 7rem;
+  max-width: 900px;
+}
+.legal-doc h1 {
+  font-size: 7rem;
+  line-height: 8rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--black);
+}
+@media screen and (min-width: 1024px) {
+  .legal-doc h1 {
+    font-size: 9rem;
+    line-height: 10rem;
+  }
+}
+.legal-doc .legal-kicker {
+  font-size: 4rem;
+  color: var(--gray-700);
+  margin: 0 0 2rem;
+}
+.legal-doc .legal-date {
+  font-size: 3.75rem;
+  color: var(--gray-500);
+  margin: 0 0 8rem;
+}
+.legal-doc h2,
+.legal-doc h3 {
+  font-family: var(--font-headline);
+  font-size: 5rem;
+  line-height: 6.5rem;
+  font-weight: 700;
+  color: var(--black);
+  margin: 8rem 0 3rem;
+}
+.legal-doc p,
+.legal-doc ul,
+.legal-doc ol {
+  margin: 0 0 4rem;
+  color: #1a1a1a;
+}
+.legal-doc ul,
+.legal-doc ol {
+  padding-left: 6rem;
+}
+.legal-doc li {
+  margin-bottom: 2rem;
+}
+.legal-doc a {
+  color: var(--blue);
+  text-decoration-color: var(--green);
+}
+.legal-doc a:hover {
+  color: var(--purple);
+}
+
+.header-footnote .legal-footnote-links,
+p.legal-footnote-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2rem 5rem;
+  margin-top: 3rem;
+  margin-bottom: 0;
+  list-style: none;
+  padding: 0;
+  max-width: 100%;
+}
+p.legal-footnote-links a,
+.header-footnote .legal-footnote-links a {
+  display: inline;
+  white-space: nowrap;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+}
+p.legal-footnote-links a:hover,
+.header-footnote .legal-footnote-links a:hover {
+  color: var(--green);
+}
+
+.header-logo-mark {
+  width: 11rem;
+  height: 11rem;
+  display: block;
+  flex-shrink: 0;
+}
+.header-logo { display: flex; align-items: center; gap: 3rem; }
+.en-line {
+  margin-top: 3rem;
+  font-size: 3.75rem;
+  line-height: 5.5rem;
+  opacity: 0.72;
+  font-style: italic;
+  position: relative;
+}
+@media screen and (min-width: 1024px) {
+  .en-line { font-size: 4.5rem; line-height: 6.5rem; }
+}
